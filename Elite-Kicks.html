@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elite Kicks </title>
+  <style>
+    :root {
+      --charcoal-black: #1C1C1E;
+      --pure-white: #fffffff5;
+      --cool-gray: #dddada;
+      --crimson-red: #E10600;
+      --gold-accent: #f0c845;
+    }
+
+  * {
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:sans-serif;
+}
+
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: var(--cool-gray);
+    }
+
+    nav {
+      display: flex;
+      justify-content: baseline;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      background-color: rgba(28, 28, 30, 0.9);
+      border-bottom: 2px solid var(--cool-gray);
+      position: fixed;
+      top: 0;
+      margin-top: 20px;
+      margin-left: 8%;
+      width: 85%;
+      border-radius: 15px;
+      box-shadow: 0 5px 10px rgba(28, 28, 30, 0.8);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+      z-index: 20;
+    }
+
+    nav:hover {
+      box-shadow: 0 10px 20px rgba(28, 28, 30, 1);
+      transform: translateY(-10px);
+      background-color: rgba(28, 28, 30);
+    }
+    div.card h3{
+      letter-spacing: 2px;
+      text-shadow: 1px 1px 1px var(--crimson-red);
+    }
+
+    .logo {
+      color: var(--gold-accent);
+      text-shadow: 1px 1px 2px var(--crimson-red);
+      font-size: 32px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 35px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--pure-white);
+      font-size: 18px;
+      position: relative;
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-accent);
+    }
+
+    /* Active link underline effect */
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0%;
+      height: 2px;
+      background-color: var(--gold-accent);
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    .order-btn{
+       background: transparent;
+            color: var(--gold-accent);
+            padding: 12px 30px;
+            border: 2px solid var(--gold-accent);
+            border-radius: 50px;
+            font-size: 25x;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+    }
+ .order-btn:hover{
+   background: var(--gold-accent);
+            color: var(--crimson-red);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(240, 200, 69, 0.3);
+ }
+   .hero-buttons {
+            display: flex;
+            gap: 20px;
+            animation: slideInLeft 0.8s ease 0.6s backwards;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--crimson-red), #ff3333);
+            color: var(--pure-white);
+            padding: 18px 45px;
+            border: none;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(225, 6, 0, 0.4);
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--charcoal-black);
+            padding: 18px 45px;
+            border: 2px solid var(--gold-accent);
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--gold-accent);
+            color: var(--crimson-red);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(240, 200, 69, 0.3);
+        }
+
+    /*Glow Effect
+    .order-btn::before {}*/
+
+    div.content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      gap: 40px;
+      margin-left: 11%;
+      margin-top: 6%;
+      padding: 0 20px;
+      text-align: left;
+      font: 20px Arial, sans-serif;
+      height: 400px;
+    }
+
+    div.content h1 {
+      font-size: 45px;
+      color: var(--charcoal-black);
+      text-shadow: 1px 1px 1px var(--gold-accent);
+      margin-bottom: 20px;
+      font-weight: bolder;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    div.content p {
+      font-weight: 100px;
+      text-align: justify;
+      margin-right: 3%;
+      font-size: 20px;
+
+    }
+
+    .shoe-img img {
+      width: 550px;
+      transform: rotate(-88deg);
+      margin-left: 45%;
+      padding: 10px;
+      border-radius: 12% 44% 19% 33%;
+      position: relative;
+      z-index: 0;
+      animation: shh 3s infinite ease;
+    }
+
+    @keyframes shh {
+
+      0%,
+      100% {
+        transform: translateY(-25px)
+      }
+
+      50% {
+        transform: translateY(0)
+      }
+    }
+
+    marquee {
+      font-size: 45px;
+      color: var(--charcoal-black);
+      font-weight: bold;
+      background-color: rgba(255, 255, 255, 0.815);
+      padding: 20px;
+    }
+
+    marquee span {
+      margin: 0 50px;
+      color: #919191;
+      transition: color 0.3s ease;
+    }
+
+    marquee span:hover {
+      color: var(--charcoal-black);
+      text-shadow: 1px 1px 1px var(--gold-accent);
+    }
+
+    .collect-section {
+      align-items: center;
+      margin-bottom: 0%;
+      padding: 20px 10px 20px 10px;
+      background-color: var(--charcoal-black);
+    }
+
+    .container .scroll-img {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      
+    }
+
+     .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+            margin-top: 20px;
+        }
+
+    .section-badge {
+            display: inline-block;
+            background: rgba(225, 6, 0, 0.1);
+            color: var(--crimson-red);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 35px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+    .section-subtitle{
+            font-size: 18px;
+            color: var(--cool-gray);
+            max-width: 600px;
+            margin: 0 auto;
+    }
+    .scroll-img {
+      display: flex;
+      gap: 30px;
+      padding: 20px;
+    }
+
+
+    span img {
+      width: 200px;
+      border-radius: 10px;
+      margin: 20px;
+      height: ;
+    }
+
+    header {
+      position: relative;
+      z-index: 1;
+      background-color: var(--charcoal-black);
+    }
+
+    .fir-sect {
+      background-color: var(--pure-white);
+      margin-top: 0px;
+      padding: 40px;
+      border-radius: 0px;
+      margin-bottom: 0px;
+      height: 675px;
+
+    }
+   /* container */
+.container{
+width:100%;
+padding:50px 40px;
+background:#f4f4f4;
+}
+
+/* scroll area */
+.scroll-img{
+display:flex;
+gap:25px;
+overflow-x:auto;
+scroll-behavior:smooth;
+padding:10px;
+}
+
+.scroll-img::-webkit-scrollbar{
+display:none;
+}
+
+/* card */
+.card{
+position:relative;
+min-width:260px;
+height:360px;
+border-radius:18px;
+overflow:hidden;
+cursor:pointer;
+transition:0.4s;
+z-index:-0;
+}
+
+/* card hover */
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 20px 35px rgba(0,0,0,0.25);
+}
+
+/* image */
+.card img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:0.5s;
+}
+
+/* zoom image */
+.card:hover img{
+transform:scale(1.1);
+}
+
+/* gradient overlay */
+.card::after{
+content:"";
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+height:55%;
+background:linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+}
+
+/* text area */
+.card-content{
+position:absolute;
+bottom:20px;
+left:20px;
+color:white;
+z-index:2;
+}
+
+/* title */
+.card-content h3{
+margin-bottom:8px;
+font-size:20px;
+}
+
+/* button */
+.card-content button{
+padding:8px 18px;
+border:none;
+border-radius:20px;
+background:#ff6b00;
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+/* button hover */
+.card-content button:hover{
+background:#ff8533;
+transform:scale(1.05);
+}
+footer{
+background:#111;
+color:#fff;
+font-family:sans-serif;
+}
+
+/* main footer */
+.foot-sect{
+padding:60px 8%;
+}
+
+/* grid layout */
+.footer-grid{
+display:grid;
+grid-template-columns:2fr 1fr 1fr 1fr;
+gap:40px;
+}
+
+/* brand */
+.footer-brand h2{
+color:var(--gold-accent);
+margin-bottom:10px;
+text-shadow: 1px 1px 2px var(--crimson-red);
+}
+
+.footer-brand p{
+color:#bbb;
+line-height:1.5;
+}
+
+.tagline{
+margin-top:10px;
+font-weight:bold;
+color:#fff;
+font-size: larger;
+}
+
+/* columns */
+.footer-col h3{
+margin-bottom:25px;
+font-size:18px;
+}
+
+.footer-col ul{
+list-style:none;
+padding:0;
+}
+
+.footer-col li{
+margin-bottom:10px;
+}
+
+/* links */
+.footer-col a{
+color:#bbb;
+text-decoration:none;
+transition: ease 0.3s;
+position: relative;
+transition: all 0.3s ease;
+display: inline-flex;
+align-items: center;
+gap: 8px;
+}
+
+.footer-col a:hover{
+color:#ff6b00;
+transform: translateX(10px);
+}
+
+.footer-col a::before{
+ content:"";
+  width: 0;
+  height: 2px;
+  background: var(--gold-accent);
+  transition: width 0.3s ease;
+  left: 0;
+}
+
+.footer-col a:hover::before{
+width: 15px;
+}
+
+/* bottom bar */
+.footer-bottom{
+margin-top:40px;
+padding-top:20px;
+border-top:2px solid #333;
+text-align:center;
+color:#888;
+font-size:19px;
+}
+.footer-bottom span{
+  color: var(--gold-accent);
+  font-weight: bold;
+
+}
+/* for scroll*/
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.6s ease;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+#topBtn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 50%;
+  background: var(--crimson-red);
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  display: none;
+}
+  </style>
+</head>
+
+<script>
+function scrollToSection(id) {
+  const section = document.getElementById(id);
+  if (section) {
+    section.scrollIntoView({ behavior: "smooth" });
+  }
+}
+</script>
+
+<body>
+  <header>
+    <nav>
+      <div class="logo">ELITE KICKS</div>
+
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">Categories</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+
+      <div class="order-btn">Order Now</div>
+    </nav>
+  </header>
+  <main>
+    <section class="fir-sect">
+      <div class="content">
+
+        <div class="text">
+          <h1>STEP INTO STYLE <br>STEP INTO COMFORT</h1>
+          <p>
+            Shop the latest collection of sneakers, boots, and streetwear classics.
+            From bold street styles to timeless classics, we’ve got shoes that match your vibe.
+            Step into comfort, walk with confidence, and turn every street into your runway. <br>
+            <b>Don't just wear shoes — Make a statement.</b>
+          </p><br>
+          <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToSection('products')">Shop Now </button>
+                <button class="btn-secondary" onclick="scrollToSection('featured')">View Collection</button>
+            </div>
+        </div>
+
+        <div class="shoe-img">
+          <img src="sneakers1.png" alt="Sneakers Image">
+        </div>
+
+      </div>
+    </section>
+
+    <marquee behavior="scale" direction="">
+      <span>Puma</span>
+      <span>Reebok</span>
+      <span>Converse</span>
+      <span>Adidas</span>
+      <span>Nike</span>
+      <span>Jordan</span>
+   </marquee>
+
+    <section class="collect-section" id="products">
+      <div class="section-header">
+      <div class="section-badge"> Explore Categories</div>
+      <p class="section-subtitle">Find your perfect pair from our curated collections</p>
+    </div>
+ 
+     <div class="container">
+
+  <div class="scroll-img" id="slider">
+
+    <div class="card fade-in">
+<img src="running.jpg" alt="Pegasus 39">      
+<div class="card-content">
+        <h3>Running Shoes</h3>
+        <button>Explore</button>
+      </div>
+    </div>
+
+    <div class="card fade-in">
+      <img src="https://images.unsplash.com/photo-1579338559194-a162d19bf842?w=600" alt="Basketball">
+      <div class="card-content">
+        <h3>Sneakers</h3>
+        <button>Explore</button>
+      </div>
+    </div>
+
+    <div class="card fade-in">
+      <img src="Basketball.jpg" alt="">
+      <div class="card-content">
+        <h3>Basketball Shoes</h3>
+        <button>Explore</button>
+      </div>
+    </div>
+
+    <div class="card fade-in">
+      <img src="sneakers - Copy.png" alt="">
+      <div class="card-content">
+        <h3>Urban Shoes</h3>
+        <button>Explore</button>
+      </div>
+    </div>
+
+     <div class="card fade-in">
+      <img src="boots.jpg" alt="">
+      <div class="card-content">
+        <h3>Boots Collection</h3>
+        <button>Explore</button>
+      </div>
+    </div>
+
+    <div class="card fade-in">
+      <img src="sneakers - Copy.png" alt="">
+      <div class="card-content">
+        <h3>Casual Kicks</h3>
+        <button>Explore</button>
+      </div>
+    </div>
+
+     <div class="card fade-in">
+      <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400" alt="Ultraboost 22">
+      <div class="card-content">
+        <h3>Football Boots</h3>
+        <button>Explore</button>
+      </div>
+    </div>
+
+     <div class="card fade-in">
+      <img src="dress  shoe.png" alt="Chuck 70">
+      <div class="card-content">
+        <h3>Dressing shoes</h3>
+        <button>Explore</button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+      </div>
+    </section>
+  </main>
+
+ <footer>
+
+  <section class="foot-sect">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <h2>ELITE KICKS</h2>
+        <p>
+          Step Into Style. Step Into Comfort. Discover sneakers, boots <br> and
+          streetwear that move with you.
+        </p>
+        <p class="tagline">
+          Walk Boldly. Live Stylishly.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Shop</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Categories</h3>
+        <ul>
+          <li><a href="#">Sneakers</a></li>
+          <li><a href="#">Boots</a></li>
+          <li><a href="#">Streetwear</a></li>
+          <li><a href="#">Accessories</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Order tracking</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 <span>Elite Kicks.</span> All rights reserved.
+    </div>
+
+  </section>
+
+</footer>
+<button id="topBtn">↑</button>
+<script>
+const faders = document.querySelectorAll('.fade-in');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+});
+
+faders.forEach(el => observer.observe(el));
+</script>
+
+<script>
+const topBtn = document.getElementById("topBtn");
+
+window.onscroll = () => {
+  topBtn.style.display = window.scrollY > 300 ? "block" : "none";
+};
+
+topBtn.onclick = () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+</script>
+
+</body>
+
+</html>
